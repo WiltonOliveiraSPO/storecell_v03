@@ -1,0 +1,254 @@
+/*
+ * Descrição: Define a estrutura responsiva do painel e a aparência da navegação lateral.
+ * Data de alteração: 2026-12-17
+ * Autor: Wilton Almeida Oliveira
+ */
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 28px 18px 20px;
+  color: #f7f0e5;
+  background:
+    radial-gradient(ellipse at 0 0, rgb(220 143 37 / 13%), transparent 36%),
+    #18140f;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 10px 32px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgb(245 174 61 / 45%);
+  border-radius: 15px;
+  background: rgb(236 159 43 / 12%);
+  font-size: 22px;
+}
+
+.brand strong,
+.brand small {
+  display: block;
+}
+
+.brand strong {
+  color: #fffaf1;
+  font-size: 21px;
+  letter-spacing: -0.5px;
+}
+
+.brand small,
+.nav-caption,
+.topbar-kicker {
+  color: #b6a48b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.nav-caption {
+  padding: 0 12px 12px;
+}
+
+.main-navigation {
+  display: grid;
+  gap: 8px;
+}
+
+.nav-section-button,
+.nav-children a {
+  width: 100%;
+  border: 0;
+  color: #eadfce;
+  text-align: left;
+  text-decoration: none;
+}
+
+.nav-section-button {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  border-radius: 13px;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 750;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.nav-section-button:hover,
+.nav-section-button[aria-expanded='true'] {
+  color: #fff;
+  background: rgb(255 255 255 / 7%);
+}
+
+.nav-icon {
+  display: inline-block;
+  width: 28px;
+}
+
+.chevron {
+  color: #d3a75c;
+  font-size: 22px;
+}
+
+.nav-children {
+  display: grid;
+  gap: 4px;
+  margin: 3px 0 7px 16px;
+  padding-left: 13px;
+  border-left: 1px solid rgb(241 177 77 / 25%);
+}
+
+.nav-children a {
+  padding: 10px 11px;
+  border-radius: 10px;
+  color: #cbbda9;
+  font-size: 13px;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.nav-children a:hover,
+.nav-children a.active {
+  color: #fff5e3;
+  background: rgb(232 157 45 / 17%);
+}
+
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: auto;
+  padding: 15px 12px 0;
+  border-top: 1px solid rgb(255 255 255 / 9%);
+  color: #b6a48b;
+  font-size: 12px;
+}
+
+.online-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d99831;
+  box-shadow: 0 0 0 4px rgb(217 152 49 / 14%);
+}
+
+.content-column {
+  min-width: 0;
+}
+
+.topbar {
+  display: flex;
+  min-height: 112px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px clamp(22px, 4vw, 56px);
+  border-bottom: 1px solid #e8dfd1;
+  background: rgb(255 253 249 / 78%);
+}
+
+.topbar-kicker {
+  color: #a97627;
+}
+
+.topbar h1 {
+  margin: 5px 0 0;
+  color: #30271d;
+  font-size: clamp(20px, 2vw, 27px);
+  letter-spacing: -0.8px;
+}
+
+.topbar-date {
+  padding: 10px 14px;
+  border: 1px solid #eee3d1;
+  border-radius: 999px;
+  color: #796a55;
+  background: #fffaf1;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.main-content {
+  width: min(100%, 1500px);
+  margin: 0 auto;
+  padding: clamp(22px, 4vw, 56px);
+}
+
+@media (max-width: 780px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    padding: 16px;
+  }
+
+  .brand {
+    padding: 0 8px 18px;
+  }
+
+  .main-navigation {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .nav-section-button {
+    min-height: 42px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
+  .nav-icon {
+    width: 22px;
+  }
+
+  .nav-children {
+    margin-left: 6px;
+    padding-left: 5px;
+  }
+
+  .nav-children a {
+    padding: 9px 6px;
+    font-size: 12px;
+  }
+
+  .nav-caption,
+  .sidebar-footer {
+    display: none;
+  }
+
+  .topbar {
+    min-height: 82px;
+  }
+
+  .topbar-date {
+    display: none;
+  }
+}

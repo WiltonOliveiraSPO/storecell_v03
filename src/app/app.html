@@ -1,0 +1,87 @@
+<!-- Descrição: Apresenta a navegação lateral e a área principal das páginas. -->
+<!-- Data de alteração: 2026-12-17 | Autor: Wilton Almeida Oliveira -->
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" routerLink="/" aria-label="Storecell, página inicial">
+      <span class="brand-icon" aria-hidden="true">📱</span>
+      <span>
+        <strong>Storecell</strong>
+        <small>GESTÃO DE LOJA</small>
+      </span>
+    </a>
+
+    <div class="nav-caption">MENU PRINCIPAL</div>
+    <nav class="main-navigation" aria-label="Navegação principal">
+      <section class="nav-section">
+        <button
+          class="nav-section-button"
+          type="button"
+          [attr.aria-expanded]="isOpen('cadastro')"
+          (click)="toggleMenu('cadastro')">
+          <span><span class="nav-icon">🗂️</span> Cadastro</span>
+          <span class="chevron" aria-hidden="true">{{ isOpen('cadastro') ? '⌄' : '›' }}</span>
+        </button>
+        @if (isOpen('cadastro')) {
+          <div class="nav-children">
+            <a routerLink="/clientes" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">👤 Clientes</a>
+            <a routerLink="/produtos" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">📦 Produtos</a>
+          </div>
+        }
+      </section>
+
+      <section class="nav-section">
+        <button
+          class="nav-section-button"
+          type="button"
+          [attr.aria-expanded]="isOpen('servicos')"
+          (click)="toggleMenu('servicos')">
+          <span><span class="nav-icon">🛠️</span> Serviços</span>
+          <span class="chevron" aria-hidden="true">{{ isOpen('servicos') ? '⌄' : '›' }}</span>
+        </button>
+        @if (isOpen('servicos')) {
+          <div class="nav-children">
+            <a routerLink="/reparos" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">🔧 Reparos</a>
+            <a routerLink="/vendas" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">🛍️ Vendas</a>
+          </div>
+        }
+      </section>
+
+      <section class="nav-section">
+        <button
+          class="nav-section-button"
+          type="button"
+          [attr.aria-expanded]="isOpen('consultas')"
+          (click)="toggleMenu('consultas')">
+          <span><span class="nav-icon">🔎</span> Consultas</span>
+          <span class="chevron" aria-hidden="true">{{ isOpen('consultas') ? '⌄' : '›' }}</span>
+        </button>
+        @if (isOpen('consultas')) {
+          <div class="nav-children">
+            <a routerLink="/consultas/clientes" routerLinkActive="active">👥 Clientes</a>
+            <a routerLink="/consultas/vendas" routerLinkActive="active">🧾 Vendas</a>
+            <a routerLink="/consultas/reparos" routerLinkActive="active">📋 Reparos</a>
+          </div>
+        }
+      </section>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="online-dot"></span>
+      <span>Sua loja, em boas mãos</span>
+    </div>
+  </aside>
+
+  <div class="content-column">
+    <header class="topbar">
+      <div>
+        <span class="topbar-kicker">PAINEL DE GESTÃO</span>
+        <h1>Olá, boas-vindas 👋</h1>
+      </div>
+      <span class="topbar-date">Storecell · Gestão inteligente</span>
+    </header>
+
+    <main class="main-content">
+      <router-outlet />
+    </main>
+  </div>
+</div>
